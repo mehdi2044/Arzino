@@ -11,7 +11,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+body{font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:calc(var(--vh,1vh)*100);
   background-image:radial-gradient(900px 500px at 100% -10%,rgba(15,164,122,.14),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(217,165,33,.10),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(22,58,102,.18),transparent 60%);background-attachment:fixed}
 button,input,select{font-family:inherit;color:inherit}
 button{cursor:pointer}
@@ -155,8 +155,8 @@ h1{margin:0;font-size:24px;font-weight:900;background:linear-gradient(90deg,#0b1
 /* sheets */
 .sheet-bg{position:fixed;inset:0;background:rgba(20,14,50,.42);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.2s;z-index:30}
 .sheet-bg.show{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(720px,100%);max-height:82vh;overflow:auto;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 16px calc(18px + var(--safe-b));transition:transform .25s ease;z-index:31;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
-.sheet.tall{max-height:92vh}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(720px,100%);max-height:calc(var(--vh,1vh)*82);overflow:auto;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 16px calc(18px + var(--safe-b));transition:transform .25s ease;z-index:31;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet.tall{max-height:calc(var(--vh,1vh)*92)}
 .sheet.show{transform:translate(-50%,0)}
 .sheet-grip{width:44px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 10px}
 .sheet h2{margin:2px 0 10px;font-size:20px}
@@ -171,20 +171,12 @@ h1{margin:0;font-size:24px;font-weight:900;background:linear-gradient(90deg,#0b1
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:#0b1f3a;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;transition:.25s;z-index:50;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media (min-width:760px){
-  .hero .h-price{font-size:44px}
-  .chart-box{height:400px}
-}
-@media (max-width:400px){
-  .item .spark{width:44px}
-}
-@media (max-width:350px){
-  .item .spark{display:none}
-}
-@media (max-width:380px){
-  .amount{font-size:28px}.result{font-size:26px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
+html:not(.w760) .hero .h-price{font-size:44px}
+  html:not(.w760) .chart-box{height:400px}
+html.w400 .item .spark{width:44px}
+html.w350 .item .spark{display:none}
+html.w380 .amount{font-size:28px}html.w380 .result{font-size:26px}
+  html.w380 .stats{grid-template-columns:repeat(2,1fr)}
 
 .base-sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7896' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat 12px center;
   padding:10px 14px 10px 34px;border-radius:14px;font-weight:800;font-size:15px;min-width:170px;box-shadow:var(--shadow);color:var(--text)}
@@ -210,7 +202,7 @@ html[dir=ltr] .chart-msg{direction:ltr}
 .lang-sel option{color:#0b1f3a;background:#fff}
 
 .picker span{max-width:9.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.result{font-size:clamp(22px,7.4vw,32px);word-break:normal;overflow-wrap:anywhere}
+.result{font-size:clamp(22px,calc(var(--vw,1vw)*7.4),32px);word-break:normal;overflow-wrap:anywhere}
 
 /* ---- plus: add chip, ads, partner exchanges ---- */
 .chip.add{background:transparent;border:1.5px dashed var(--line);color:var(--muted)}
@@ -227,7 +219,7 @@ html[dir=ltr] .chart-msg{direction:ltr}
 .adtag{position:absolute;top:-8px;inset-inline-end:12px;font-style:normal;font-size:10.5px;font-weight:800;background:var(--bg2);border:1px solid var(--line);color:var(--muted);padding:1px 8px;border-radius:10px}
 .adcard.gs{display:block;min-height:90px;padding:14px 8px 8px}
 .adcard.big{flex-direction:column;text-align:center;padding:22px 18px;margin:0}
-.adcard.big img{width:100%;height:auto;max-height:46vh;object-fit:contain}
+.adcard.big img{width:100%;height:auto;max-height:calc(var(--vh,1vh)*46);object-fit:contain}
 .adcard.big .adtx b{font-size:19px}.adcard.big .adtx span{font-size:14.5px}.adcard.big .adcta{font-size:15px;padding:11px 22px}
 .adov{position:fixed;inset:0;z-index:200;background:rgba(5,12,24,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fadein .25s}
 @keyframes fadein{from{opacity:0}}
@@ -252,17 +244,15 @@ html[dir=ltr] .chart-msg{direction:ltr}
 .xa .btn,.adcard,.xcard{text-decoration:none}
 .adcard.big .adtag{display:none}
 /* narrow phones: header must fit in one row (iPhone shows the install button too) */
-@media (max-width:480px){
-  .top{gap:6px}.brand{gap:7px;min-width:0;flex:1 1 auto}.brand>div{min-width:0}
-  .brand .logo{width:42px;height:42px}.brand h1{font-size:22px}
-  .upd{font-size:11px;gap:4px}.upd span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px;display:inline-block}
-  .top-actions{gap:4px;flex:none}
-  .ibtn{height:38px;min-width:38px;border-radius:12px;font-size:16px}
-  .ibtn.sarraf{padding:0 8px;font-size:12px}
-  .ibtn.install{font-size:0;padding:0;width:38px;justify-content:center;align-items:center}
-  .ibtn.install::before{content:"📲";font-size:18px}
-}
-@media (max-width:400px){#refreshBtn{display:none}.ibtn.sarraf{padding:0 7px}.brand h1{font-size:19px}.brand .logo{width:38px;height:38px}}
+html.w480 .top{gap:6px}html.w480 .brand{gap:7px;min-width:0;flex:1 1 auto}html.w480 .brand>div{min-width:0}
+  html.w480 .brand .logo{width:42px;height:42px}html.w480 .brand h1{font-size:22px}
+  html.w480 .upd{font-size:11px;gap:4px}html.w480 .upd span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px;display:inline-block}
+  html.w480 .top-actions{gap:4px;flex:none}
+  html.w480 .top .ibtn{height:38px;min-width:38px;border-radius:12px;font-size:16px}
+  html.w480 .ibtn.sarraf{padding:0 8px;font-size:12px}
+  html.w480 .ibtn.install{font-size:0;padding:0;width:38px;justify-content:center;align-items:center}
+  html.w480 .ibtn.install::before{content:"📲";font-size:18px}
+html.w400 #refreshBtn{display:none}html.w400 .ibtn.sarraf{padding:0 7px}html.w400 .brand h1{font-size:19px}html.w400 .brand .logo{width:38px;height:38px}
 
 /* dedicated Arzino of an exchange office */
 .wl-mode .ibtn.sarraf{display:none!important}
@@ -295,7 +285,7 @@ html[dir=ltr] .chart-msg{direction:ltr}
 .hero .h-src button[data-goq] b,.hero .h-src .h-inv b{font-size:13.5px}
 .hero .h-src button[data-goq] .hflag,.hero .h-src .h-inv .hflag{margin-inline-end:4px}
 .hero-grid div{white-space:nowrap;text-overflow:ellipsis}
-@media(max-width:400px){.hero .h-src button{padding:7px 8px;font-size:11.5px}.hero .h-src button b{font-size:14px}}
+html.w400 .hero .h-src button{padding:7px 8px;font-size:11.5px}html.w400 .hero .h-src button b{font-size:14px}
 /* exchange hub (🏪 button): find the best rate, or open Sarrafino */
 .hubbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px;margin:0 0 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:inherit;cursor:pointer;box-shadow:var(--shadow)}
 .hubbtn .hi{font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--soft);flex:none}
@@ -311,3 +301,38 @@ html[dir=ltr] .chart-msg{direction:ltr}
 .hubrow .hv{direction:ltr;font-size:16px;font-weight:800}
 .hubrow .ha{display:flex;gap:4px}.hubrow .ha .btn{text-decoration:none;padding:6px 9px}
 .hubempty{text-align:center;font-size:40px;padding:14px}.hubempty p{font-size:14px;color:var(--muted)}
+
+/* ---- links drawn as buttons keep the button colours (never link-blue) */
+a.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
+a.btn.ghost{color:var(--text)}
+.btn.wa{background:linear-gradient(135deg,#1faa59,#25d366);color:#fff}
+
+/* ---- phones and large text (classes from fit.js: html.w420 = layout at most 420px wide) */
+.hero .h-top{gap:8px}.hero .pill{white-space:nowrap;flex:none}
+html.w420 .hero{padding:16px 14px 10px;border-radius:20px}
+html.w420 .hero .h-price{font-size:34px}
+html.w420 .hero-grid{gap:6px}html.w420 .hero-grid div{padding:7px 8px}
+html.w420 .adcard:not(.big):not(.gs){flex-wrap:wrap;gap:8px 10px;padding:14px 12px 12px}
+html.w420 .adcard:not(.big):not(.gs) .adtx{flex:1 1 calc(100% - 70px)}
+html.w420 .adcard:not(.big):not(.gs) .adcta{flex:1 1 100%;text-align:center;padding:10px 12px;font-size:14px}
+html.w420 .adcard:not(.big) img{width:52px;height:52px}
+html.w420 .adcard .adic{width:46px;height:46px;font-size:24px}
+html.w380 .hero .h-src{flex-direction:column;gap:6px}
+html.w380 .hero .h-price{font-size:30px}
+html.w380 .hero-grid b{font-size:14px}html.w380 .hero-grid div{font-size:11px;padding:6px 7px}
+html.w380 .brand .logo{width:34px;height:34px;border-radius:11px}
+html.w380 .brand h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.w380 .top .ibtn{height:36px;min-width:36px;font-size:15px}
+html.w380 .ibtn.sarraf{font-size:11.5px;padding:0 6px}
+html.w380 .item{gap:9px;padding:10px}html.w380 .item .ic{width:38px;height:38px}
+html.w380 .item .pr{min-width:0}html.w380 .item .pr b{font-size:14.5px}
+html.w380 .chip{padding:7px 11px;font-size:13px}
+html.w380 .base-sel{min-width:0;max-width:100%}
+html.w380 .keys{gap:7px}html.w380 .keys button{height:52px;font-size:20px}
+html.w380 .tab{font-size:11.5px}
+html.w320 .item .spark{display:none}
+html.w300 .brand>div{display:none}
+html.w320 .hero-grid b{font-size:13px}html.w320 .hero-grid div{padding:6px 5px}
+html.w320 .hero .h-price{font-size:28px}
+/* the chart draws on a canvas: it cancels the page zoom (fit.js) so a finger or mouse lands exactly where the crosshair shows */
+#chart{zoom:var(--iz,1)}

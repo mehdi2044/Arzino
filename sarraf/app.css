@@ -16,11 +16,11 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:15px;min-height:100vh;
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);font-size:15px;min-height:calc(var(--vh,1vh)*100);
   background-image:radial-gradient(900px 500px at 100% -10%,rgba(15,164,122,.14),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(217,165,33,.10),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(22,58,102,.18),transparent 60%);background-attachment:fixed}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
-.boot{display:grid;place-items:center;height:100vh;color:var(--muted)}
+.boot{display:grid;place-items:center;height:calc(var(--vh,1vh)*100);color:var(--muted)}
 .wrap{max-width:1000px;margin:auto;padding:calc(10px + var(--safe-t)) 14px calc(92px + var(--safe-b))}
 
 /* header */
@@ -46,15 +46,15 @@ button{cursor:pointer}
 .muted{color:var(--muted)}.small{font-size:12.5px}.up{color:var(--up)}.down{color:var(--down)}
 .grid{display:grid;gap:10px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:640px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.g2.keep{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.g2:not(.keep){grid-template-columns:1fr}}
+html.w640 .g4{grid-template-columns:repeat(2,1fr)}html.w640 .g3{grid-template-columns:repeat(2,1fr)}html.w640 .g2.keep{grid-template-columns:repeat(2,1fr)}
+html.w640 .g2:not(.keep){grid-template-columns:1fr}
 .stat{background:linear-gradient(180deg,var(--soft),var(--soft2));border:1px solid var(--line);border-radius:16px;padding:11px 12px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
 .stat .l{font-size:12px;color:var(--muted)}
 .stat .v{font-weight:900;font-size:17.5px;margin-top:3px;direction:ltr;text-align:right;letter-spacing:-.3px}
 
 /* 3D quick action tiles */
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;perspective:800px}
-@media(max-width:520px){.qa{grid-template-columns:repeat(2,1fr)}}
+html.w520 .qa{grid-template-columns:repeat(2,1fr)}
 .qa button{position:relative;border:0;border-radius:18px;padding:16px 8px 14px;font-weight:800;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px;
   box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 12px 22px -10px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s;transform-style:preserve-3d;overflow:hidden}
 .qa button:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 45%);pointer-events:none}
@@ -120,15 +120,15 @@ select.in{appearance:auto}
 /* sheet */
 .sheet-bg{position:fixed;inset:0;background:rgba(3,10,22,.5);opacity:0;pointer-events:none;transition:.2s;z-index:30;backdrop-filter:blur(3px)}
 .sheet-bg.show{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(660px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + var(--safe-b));transition:transform .22s;z-index:31;box-shadow:0 -20px 50px rgba(0,0,0,.3)}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(660px,100%);max-height:calc(var(--vh,1vh)*92);overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + var(--safe-b));transition:transform .22s;z-index:31;box-shadow:0 -20px 50px rgba(0,0,0,.3)}
 .sheet.show{transform:translate(-50%,0)}
 .sheet-grip{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
 .sheet h2{margin:0 0 12px;font-size:18px}
-.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:#0b1f3a;color:#fff;padding:11px 16px;border-radius:13px;transition:.25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:calc(86px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;background:#0b1f3a;color:#fff;padding:11px 16px;border-radius:13px;transition:.25s;z-index:50;pointer-events:none;max-width:calc(var(--vw,1vw)*90);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* auth */
-.auth{max-width:420px;margin:7vh auto;padding:0 16px}
+.auth{max-width:420px;margin:calc(var(--vh,1vh)*7) auto;padding:0 16px}
 .auth .hero3d{text-align:center;margin-bottom:16px}
 .auth .coin{width:84px;height:84px;font-size:36px;margin:0 auto 12px;animation:spin 6s ease-in-out infinite}
 @keyframes spin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
@@ -149,14 +149,12 @@ a{color:var(--em)}
 
 .remind .btn.g{background:rgba(255,255,255,.55);color:#3b2700;border-color:transparent}
 .tbl .in.num{font-size:14.5px;min-width:86px}
-@media(max-width:520px){
-  .top{padding:9px 10px}
-  .brand h1{font-size:15.5px;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .coin{width:40px;height:40px;font-size:17px}
-  .top .ibtn{height:36px;min-width:36px;padding:0 8px}
-  .top .ibtn .lbl{display:none}
-  .tbl th,.tbl td{padding:6px 3px}
-}
+html.w520 .top{padding:9px 10px}
+  html.w520 .brand h1{font-size:15.5px;max-width:calc(var(--vw,1vw)*42);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.w520 .coin{width:40px;height:40px;font-size:17px}
+  html.w520 .top .ibtn{height:36px;min-width:36px;padding:0 8px}
+  html.w520 .top .ibtn .lbl{display:none}
+  html.w520 .tbl th,html.w520 .tbl td{padding:6px 3px}
 
 /* ---- language: LTR layout (Turkish / English) ---- */
 html[dir=ltr] .stat .v{text-align:left}
@@ -203,16 +201,14 @@ html[dir=rtl] .pcard .price{text-align:right}
 #bTbl tr.fx td:first-child:after{content:" 📌";font-size:12px}
 #bTbl .racts{white-space:nowrap}#bTbl .racts .ibtn{margin-inline-start:4px}
 .ibtn.pin{opacity:.45}.ibtn.pin.on{opacity:1;border-color:#d9a521;background:rgba(247,215,122,.18)}
-@media(max-width:520px){#bTbl td,#bTbl th{padding:6px 4px}#bTbl .in{min-height:38px;padding:7px 6px;font-size:14px}#bTbl .racts .ibtn{min-width:30px;height:32px;padding:0 4px;margin-inline-start:2px}}
+html.w520 #bTbl td,html.w520 #bTbl th{padding:6px 4px}html.w520 #bTbl .in{min-height:38px;padding:7px 6px;font-size:14px}html.w520 #bTbl .racts .ibtn{min-width:30px;height:32px;padding:0 4px;margin-inline-start:2px}
 
 #bTbl td.pr b{font-weight:800;white-space:nowrap}#bTbl .mk{display:none;color:var(--muted);font-size:11.5px;font-weight:600}
-@media(max-width:520px){
-  #bTbl .mkc{display:none}#bTbl .mk{display:block}#bTbl td.pr b{font-size:13px}
-  #bTbl .in.num{min-width:0;width:100%;font-size:13.5px}#bTbl td:nth-child(3),#bTbl td:nth-child(4){width:30%}
-  .top{gap:6px}.top .acts{gap:4px}.brand{gap:7px;min-width:0}.brand .coin{width:38px;height:38px;flex:none}
-  .brand h1{max-width:calc(100vw - 255px)}.brand small{max-width:calc(100vw - 255px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .top .ibtn{min-width:34px;height:34px;padding:0 6px}.top .lang-sel{height:34px;padding:0 6px;font-size:12px}
-}
+html.w520 #bTbl .mkc{display:none}html.w520 #bTbl .mk{display:block}html.w520 #bTbl td.pr b{font-size:13px}
+  html.w520 #bTbl .in.num{min-width:0;width:100%;font-size:13.5px}html.w520 #bTbl td:nth-child(3),html.w520 #bTbl td:nth-child(4){width:30%}
+  html.w520 .top{gap:6px}html.w520 .top .acts{gap:4px}html.w520 .brand{gap:7px;min-width:0}html.w520 .brand .coin{width:38px;height:38px;flex:none}
+  html.w520 .brand h1{max-width:calc(calc(var(--vw,1vw)*100) - 255px)}html.w520 .brand small{max-width:calc(calc(var(--vw,1vw)*100) - 255px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.w520 .top .ibtn{min-width:34px;height:34px;padding:0 6px}html.w520 .top .lang-sel{height:34px;padding:0 6px;font-size:12px}
 /* phones: nothing may push the page wider than the screen */
 .grid>*{min-width:0}.board-prev{max-width:100%;height:auto}
 #bSize{flex-wrap:wrap}#bSize button{flex:1 1 auto}
@@ -223,8 +219,8 @@ html[dir=rtl] .pcard .price{text-align:right}
 /* login screens: Arzino logo + name; */
 .auth-lang .arzbtn .lbl{display:inline}
 /* narrow phones: keep every button readable — help shows only “❔”, Arzino on login screens shows only its logo */
-@media(max-width:420px){.subbar:has(.arzbtn) .hlp-ctx .lbl{display:none!important}.subbar:has(.arzbtn) .hlp-ctx{padding:0;width:38px;justify-content:center}
-  .auth-lang .arzbtn{padding:0 6px}.auth-lang .arzbtn .lbl{display:none}}
+html.w420 .subbar:has(.arzbtn) .hlp-ctx .lbl{display:none!important}html.w420 .subbar:has(.arzbtn) .hlp-ctx{padding:0;width:38px;justify-content:center}
+  html.w420 .auth-lang .arzbtn{padding:0 6px}html.w420 .auth-lang .arzbtn .lbl{display:none}
 
 /* per-currency percentages */
 .spbtn{font-weight:900}.spbtn.on{background:var(--em);color:#fff;border-color:var(--em)}
@@ -239,7 +235,7 @@ html[dir=rtl] .pcard .price{text-align:right}
 .wa-seg{display:flex;width:100%}.wa-seg button{flex:1;min-width:0;padding:8px 6px;white-space:nowrap}
 .wa-prev{white-space:pre-wrap;max-height:180px;overflow:auto;font-size:13px;line-height:1.7;margin:0}
 #waMsg{resize:vertical;min-height:70px}
-@media(max-width:420px){.wa-seg button{font-size:12px;padding:8px 3px}}
+html.w420 .wa-seg button{font-size:12px;padding:8px 3px}
 .spedit input.in{width:72px;flex:none;padding:6px 8px;text-align:center}
 .spedit .btn.small{padding:6px 12px;min-height:34px}
 .sprow .spedit input.in{width:72px!important;min-width:0!important;max-width:72px!important}
@@ -252,3 +248,13 @@ html[dir=rtl] .pcard .price{text-align:right}
 label.terms{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7;margin:4px 0 8px;cursor:pointer}
 label.terms input{width:18px;height:18px;margin-top:3px;flex:none}
 .demo-try{text-align:center}
+
+/* ---- very narrow layout (small phone or large text): keep the essentials, let wide tables scroll sideways */
+html.w380 .brand .coin{width:34px;height:34px;font-size:15px}
+html.w380 .top .acts{gap:4px}
+html.w380 .top .ibtn{height:34px;min-width:34px;padding:0 6px}
+html.w350 .top #reload{display:none}
+html.w380 #bTbl .in{min-width:70px}
+html.w380 .tbl-wrap{margin-inline:-4px}
+html.w520 .brand{flex:1 1 auto;min-width:0}html.w520 .brand>div{min-width:0;flex:1}
+html.w520 .brand h1,html.w520 .brand small{max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -48,7 +48,7 @@ function linkBar() {
     : `<a class="alink" href="${u}" ${u.startsWith(BASE) ? '' : 'target="_blank" rel="noopener"'}>${i} ${_(l)}${u.startsWith(BASE) ? '' : ' ↗'}</a>`).join('')}</div>`;
 }
 async function boardsSheet() {
-  openSheet(`<h2>📺 ${_('تابلوهای زنده')}${HELP.btn('admin.links')}</h2><div class="boot" style="height:20vh">${_('در حال بارگذاری…')}</div>`);
+  openSheet(`<h2>📺 ${_('تابلوهای زنده')}${HELP.btn('admin.links')}</h2><div class="boot" style="height:calc(var(--vh,1vh)*20)">${_('در حال بارگذاری…')}</div>`);
   const {data: list, error} = await sb.rpc('admin_exchanges'); if (error) return err(error);
   $('sheetBody').innerHTML = `<h2>📺 ${_('تابلوهای زنده')}${HELP.btn('admin.links')}</h2><p class="hint" style="margin-top:0">${_('تابلوی زنده فقط برای صرافی‌هایی باز می‌شود که آن را روشن کرده‌اند و پلنشان اجازه می‌دهد.')}</p>
     <div class="list">${list.map(x => `<div class="row"><div class="ic">🏪</div><div class="m"><b>${esc(x.name)}</b><span>${esc(tl(x.plan?.name) || '')}</span></div>
@@ -57,7 +57,7 @@ async function boardsSheet() {
   $('bsX').onclick = closeSheet;
 }
 function login() {
-  $('app').innerHTML = `<div class="auth"><div class="auth-lang">${NAV.btn()}<span style="flex:1"></span>${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
+  $('app').innerHTML = `<div class="auth"><div class="auth-lang">${NAV.btn()}<span style="flex:1"></span>${FS.btn()}${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
     <div class="hero3d"><div class="coin">${BRAND.mark('admin', '⚙')}</div><h1>${esc(BRAND.name('admin'))}</h1><div class="muted">${esc(BRAND.name('sarrafino'))} · ${esc(BRAND.name('arzino'))}</div></div>
     <div class="card" style="margin-top:18px"><div class="fld"><label>${_('ایمیل')}</label><input class="in" id="lE" type="email" dir="ltr" autocomplete="email"></div>
     <div class="fld"><label>${_('رمز عبور')}</label><input class="in" id="lP" type="password" dir="ltr" autocomplete="current-password"></div>
@@ -79,7 +79,7 @@ function render() {
     ${linkBar()}
     ${NAV.bar((TABS.find(x => x[0] === A.tab) || TABS[0])[1] + ' ' + _((TABS.find(x => x[0] === A.tab) || TABS[0])[2]))}
     <div class="atabs">${TABS.map(([k, i, l]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${i} ${_(l)}${k === 'payments' && A.pending ? `<span class="badge">${A.pending}</span>` : ''}</button>`).join('')}</div>
-    <div id="view"><div class="boot" style="height:40vh">${_('در حال بارگذاری…')}</div></div></div>`;
+    <div id="view"><div class="boot" style="height:calc(var(--vh,1vh)*40)">${_('در حال بارگذاری…')}</div></div></div>`;
   I18N.bindPickers();
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (b.dataset.t === A.tab) return; A.tab = b.dataset.t; NAV.push({tab: A.tab}); render(); scrollTo(0, 0); });
   $('lnBoards').onclick = boardsSheet;
@@ -453,3 +453,13 @@ async function vSettings(el) {
 addEventListener('brandchange', () => { document.title = BRAND.name('admin') + ' · ' + BRAND.name('sarrafino'); });
 BRAND.load();
 boot().catch(err);
+
+/* phones: tables turn into cards (admin.css) — each cell gets its column name to show beside the value */
+(function () {
+  let q = 0;
+  const label = () => { q = 0; document.querySelectorAll('table.at').forEach(t => {
+    const h = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', h[i] || ''); }));
+  }); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(label); }).observe(document.body, {childList: true, subtree: true});
+})();

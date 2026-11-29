@@ -52,8 +52,8 @@ all(); load();
 NAV.fallback = '../';
 const drawBack = () => { const el = document.getElementById('backSlot'); if (el) el.innerHTML = NAV.btn('sback'); };
 drawBack(); addEventListener('langchange', drawBack);
-document.getElementById('themeSlot').innerHTML = THEME.btn();
-addEventListener('langchange', () => { document.getElementById('themeSlot').innerHTML = THEME.btn(); });
+document.getElementById('themeSlot').innerHTML = FS.btn('themebtn') + THEME.btn();
+addEventListener('langchange', () => { document.getElementById('themeSlot').innerHTML = FS.btn('themebtn') + THEME.btn(); });
 // product name and logo chosen in the admin panel
 function applyBrand() {
   BRAND.swapDom('sales'); document.title = BRAND.swap('sales', t('doc.title'));

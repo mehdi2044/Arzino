@@ -16,7 +16,7 @@ table.at td.n{direction:ltr;text-align:end;white-space:nowrap}
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .ftable{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;font-size:13.5px}
 .ftable select{min-width:120px}
-.rcpt{max-width:100%;max-height:60vh;border-radius:12px;border:1px solid var(--line);display:block;margin:8px auto}
+.rcpt{max-width:100%;max-height:calc(var(--vh,1vh)*60);border-radius:12px;border:1px solid var(--line);display:block;margin:8px auto}
 .adprev{border:1px dashed var(--line);border-radius:14px;padding:10px;background:var(--soft)}
 textarea.in{min-height:84px;resize:vertical;font:inherit}
 .sec{font-weight:900;margin:14px 0 6px;font-size:14.5px}
@@ -27,11 +27,23 @@ textarea.in{min-height:84px;resize:vertical;font:inherit}
 .alink{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(217,165,33,.45);background:linear-gradient(180deg,rgba(247,215,122,.16),rgba(247,215,122,.06));
   color:var(--text);font:inherit;font-weight:800;font-size:13px;padding:8px 12px;border-radius:12px;text-decoration:none;white-space:nowrap;cursor:pointer}
 .alink:hover{border-color:#d9a521}
-@media(max-width:520px){.alink{font-size:12.5px;padding:7px 10px}.atabs button{font-size:13px;padding:8px 11px}}
-@media(max-width:640px){.alinks{flex-wrap:wrap;overflow:visible}.alink{flex:1 1 auto;justify-content:center}}
+html.w520 .alink{font-size:12.5px;padding:7px 10px}html.w520 .atabs button{font-size:13px;padding:8px 11px}
+html.w640 .alinks{flex-wrap:wrap;overflow:visible}html.w640 .alink{flex:1 1 auto;justify-content:center}
 
 .bpart{border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:var(--soft)}
 .bhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.bhead b{flex:1;min-width:140px}
 .coin.bl{width:44px;height:44px;font-size:20px;overflow:hidden}.coin.bl img{width:100%;height:100%;object-fit:cover}
 .coin img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-@media(max-width:640px){.bpart .g4{grid-template-columns:1fr 1fr;gap:8px}.bhead b{min-width:100%;order:-1}}
+html.w640 .bpart .g4{grid-template-columns:1fr 1fr;gap:8px}html.w640 .bhead b{min-width:100%;order:-1}
+/* phones / large text: every table row becomes a card, each cell shows its column name (labels set by admin.js) */
+html.w640 .tbl-wrap{border:0;overflow:visible}
+html.w640 table.at{min-width:0}
+html.w640 table.at thead{display:none}
+html.w640 table.at,html.w640 table.at tbody,html.w640 table.at tr,html.w640 table.at td{display:block;width:100%}
+html.w640 table.at tr{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;padding:6px 10px;background:var(--card)}
+html.w640 table.at td{display:flow-root;border:0;padding:5px 0;text-align:end;min-width:0;overflow-wrap:anywhere}
+html.w640 table.at td+td{border-top:1px dashed var(--line)}
+html.w640 table.at td::before{content:attr(data-l);float:inline-start;color:var(--muted);font-size:12px;font-weight:700;max-width:45%;text-align:start;margin-inline-end:12px;padding-top:2px}
+html.w640 table.at td:not([data-l])::before,html.w640 table.at td[data-l=""]::before{display:none}
+html.w640 table.at td:first-child{font-size:14px}
+html.w640 table.at td.n{text-align:end;direction:inherit}

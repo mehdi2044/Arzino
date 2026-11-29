@@ -515,6 +515,7 @@ function renderSettings() {
   seg($('setIran'), [['1', t('st.free')],['0', t('st.calc')]], S.iranMarket ? '1' : '0', v => { S.iranMarket = v === '1'; save(); renderSettings(); renderAll(); });
   seg($('setSrc'), SRCS.map(([k]) => [k, SRC_NAME[k] + (D.iran_by?.[k]?.USD ? ' · ' + fmt(D.iran_by[k].USD, 0) : '')]), S.src, v => { S.src = v; save(); renderSettings(); renderAll(); });
   seg($('setDigits'), [['fa','۱۲۳'],['en','123']], S.digits, v => { S.digits = v; save(); renderSettings(); renderAll(); });
+  if (window.FS) seg($('setFs'), FS.sizes.map(x => [String(x), FS.pct(x)]), String(FS.get()), v => { FS.set(v); renderSettings(); });
   seg($('setTheme'), [['auto', t('st.auto')],['light','☀️'],['dark','🌙']], THEME.pref, v => THEME.set(v));
   const B = S.setBase || 'IRT';
   $('setBaseSel').innerHTML = baseOptions(B);
@@ -630,7 +631,7 @@ function ensureChart() {
   const dark = document.documentElement.dataset.theme === 'dark';
   chart = LightweightCharts.createChart($('chart'), {
     autoSize: true,
-    layout: {background:{type:'solid', color:'transparent'}, textColor: dark ? '#a19dc4' : '#7a7896', fontFamily:'Vazirmatn, Tahoma, sans-serif', fontSize:11},
+    layout: {background:{type:'solid', color:'transparent'}, textColor: dark ? '#a19dc4' : '#7a7896', fontFamily:'Vazirmatn, Tahoma, sans-serif', fontSize:Math.round(11 * (window.__zoom || 1))},
     grid: {vertLines:{color: dark ? 'rgba(255,255,255,.04)' : 'rgba(108,92,231,.06)'}, horzLines:{color: dark ? 'rgba(255,255,255,.05)' : 'rgba(108,92,231,.08)'}},
     rightPriceScale: {borderVisible:false, scaleMargins:{top:.12, bottom:.08}},
     timeScale: {borderVisible:false, timeVisible:true, secondsVisible:false, fixLeftEdge:true, fixRightEdge:true,
@@ -676,7 +677,7 @@ async function drawChart(reset) {
     series.setData(bars.map(([t, o, h, l, c]) => ({time:t, open:o, high:h, low:l, close:c})));
   } else {
     const col = upish ? up : down;
-    series = chart.addAreaSeries({lineColor:col, topColor:col + '55', bottomColor:col + '05', lineWidth:2, priceFormat:pf, crosshairMarkerRadius:5});
+    series = chart.addAreaSeries({lineColor:col, topColor:col + '55', bottomColor:col + '05', lineWidth:Math.min(4, Math.round(2 * (window.__zoom || 1))), priceFormat:pf, crosshairMarkerRadius:Math.round(5 * (window.__zoom || 1))});
     series.setData(bars.map(([t, , , , c]) => ({time:t, value:c})));
   }
   chart.timeScale().fitContent();
@@ -816,3 +817,6 @@ setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 setInterval(() => { if (!document.hidden) fetchLive(); }, 12000);
 setInterval(() => setStatus(lastOk ? 'ok' : (D.t ? 'err' : 'busy')), 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { refresh(); fetchLive(); } });
+
+// text size changed (fit.js 🔠): the chart cancels the page zoom, so it is redrawn with matching label sizes
+addEventListener('fschange', () => { if (chart) { chart.remove(); chart = null; if (curView() === 'chart') drawChart(true); } });

@@ -152,7 +152,7 @@ async function openExchange(m) {
 }
 function renderAuth(mode = 'login') {
   $('app').innerHTML = `<div class="auth">
-    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
+    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${FS.btn()}${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
     <div class="hero3d"><div class="coin">${BRAND.mark('sarrafino')}</div><h1>${esc(BRAND.name('sarrafino'))}</h1><div class="muted">${_('حسابداری ساده و امن برای صرافی‌ها')}</div></div>
     <div class="card" style="margin-top:18px">
       <div class="seg" style="margin-bottom:12px"><button class="${mode === 'login' ? 'on' : ''}" data-m="login">${_('ورود')}</button><button class="${mode === 'signup' ? 'on' : ''}" data-m="signup">${_('ثبت‌نام')}</button></div>
@@ -197,7 +197,7 @@ function renderAuth(mode = 'login') {
 function renderForgot() {
   S.screen = renderForgot;
   $('app').innerHTML = `<div class="auth">
-    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
+    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${FS.btn()}${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
     <div class="card"><h2 style="margin-top:0">🔑 ${_('بازیابی رمز عبور')}</h2>
       <p class="muted small">${_('ایمیل حساب خود را وارد کنید تا لینک ساخت رمز جدید برایتان فرستاده شود.')}</p>
       <div class="fld"><label>${_('ایمیل')}</label><input class="in" id="fEmail" type="email" autocomplete="email" dir="ltr"></div>
@@ -220,7 +220,7 @@ function renderForgot() {
 function renderNewPass() {
   S.screen = renderNewPass;
   $('app').innerHTML = `<div class="auth">
-    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
+    <div class="auth-lang">${NAV.btn()}${arzBtn()}<span style="flex:1"></span>${FS.btn()}${THEME.btn()}${HELP.ctxBtn()}${I18N.picker('lang-sel', true)}</div>
     <div class="card"><h2 style="margin-top:0">🔑 ${_('رمز عبور جدید')}</h2>
       <div class="fld"><label>${_('رمز عبور جدید')} ${_('(حداقل ۶ کاراکتر)')}</label><input class="in" id="nP1" type="password" autocomplete="new-password" dir="ltr"></div>
       <div class="fld"><label>${_('تکرار رمز جدید')}</label><input class="in" id="nP2" type="password" autocomplete="new-password" dir="ltr"></div>

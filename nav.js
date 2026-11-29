@@ -25,7 +25,7 @@
 [data-theme=dark] .hlp{color:#4ee6b4}
 .hlp-bg{position:fixed;inset:0;background:rgba(3,8,18,.55);backdrop-filter:blur(3px);z-index:9990;opacity:0;pointer-events:none;transition:opacity .18s}
 .hlp-bg.show{opacity:1;pointer-events:auto}
-.hlp-box{position:fixed;left:0;right:0;margin:0 auto;top:50%;transform:translateY(-46%) scale(.98);width:min(640px,calc(100vw - 20px));box-sizing:border-box;max-height:86vh;overflow:auto;z-index:9991;opacity:0;pointer-events:none;
+.hlp-box{position:fixed;left:0;right:0;margin:0 auto;top:50%;transform:translateY(-46%) scale(.98);width:min(640px,calc(calc(var(--vw,1vw)*100) - 20px));box-sizing:border-box;max-height:calc(var(--vh,1vh)*86);overflow:auto;z-index:9991;opacity:0;pointer-events:none;
   background:var(--bg2,var(--card,#fff));color:var(--text,#0b1324);border:1px solid var(--line,#dce4ee);border-radius:22px;padding:18px 18px 14px;
   box-shadow:0 30px 70px rgba(0,0,0,.35);transition:all .18s;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.85;font-size:15px;text-align:start}
 .hlp-box.show{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
@@ -48,7 +48,14 @@
 .subbar .arzbtn{padding:0 10px 0 5px;text-decoration:none;color:inherit}.subbar .arzbtn img{width:26px;height:26px;border-radius:8px;object-fit:cover}
 .subbar .themebtn{padding:0;width:38px;justify-content:center;font-size:17px}
 .subbar .hlp-ctx{color:#0fa47a}[data-theme=dark] .subbar .hlp-ctx{color:#4ee6b4}
-@media(max-width:360px){.subbar .ibtn{padding:0 9px}.subbar .t{font-size:14px}}`;
+html.w360 .subbar .ibtn{padding:0 9px}html.w360 .subbar .t{font-size:14px}
+/* phones / large text: the buttons around the page title shrink to icons so the title keeps its room */
+html.w480 .subbar{gap:6px}
+.subbar{flex-wrap:wrap;row-gap:6px}.subbar .t{min-width:96px}
+html.w480 .subbar .navback .lbl,html.w480 .subbar .arzbtn .lbl{display:none!important}
+html.w480 .subbar .navback{padding:0;width:40px;justify-content:center}
+html.w480 .subbar .arzbtn{padding:0 5px}
+html.w420 .subbar .hlp-ctx .lbl{display:none!important}html.w420 .subbar .hlp-ctx{padding:0;width:38px;justify-content:center}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ------------------------------------------------------------------ THEME: one day/night choice for every page */
@@ -120,7 +127,7 @@
       return `<button type="button" class="ibtn navback ${extra}" data-navback title="${tt('nav.backT')}" aria-label="${tt('nav.backT')}" ${NAV.can() ? '' : 'hidden'}><span class="ar">${arrow}</span><span class="lbl">${tt('nav.back')}</span></button>`;
     },
     // slim bar under the header: [back] title [help]
-    bar(title, extra = '') { return `<div class="subbar">${NAV.btn()}<div class="t">${title || ''}</div>${extra}${THEME.btn()}${w.HELP ? HELP.ctxBtn() : ''}</div>`; },
+    bar(title, extra = '') { return `<div class="subbar">${NAV.btn()}<div class="t">${title || ''}</div>${extra}${w.FS ? FS.btn() : ""}${THEME.btn()}${w.HELP ? HELP.ctxBtn() : ''}</div>`; },
     update() { const c = NAV.can(); document.querySelectorAll('[data-navback]').forEach(b => { b.hidden = !c; }); },
   };
   addEventListener('popstate', e => {
