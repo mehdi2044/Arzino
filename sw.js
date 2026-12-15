@@ -1,5 +1,5 @@
 // Arzino service worker: app shell offline + last data cached
-const CACHE = 'arzino-v38';
+const CACHE = 'arzino-v39';
 const SHELL = ['./', './index.html', './fit.js?v=1', './app.css?v=26', './plus.js?v=6', './app.js?v=32', './i18n.js?v=8', './lang-arzino.js?v=8', './nav.js?v=10', './brand.js?v=2', './autorate.js?v=2', './wl.js?v=1', './help-arzino.js?v=1', './vendor/lightweight-charts.js', './manifest.webmanifest',
   './icons/app.svg', './icons/app-192.png', './icons/gold.svg', './icons/silver.svg', './icons/coin.svg', './icons/g18.svg'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });

@@ -3,7 +3,7 @@
 I18N.add({
 fa: {
   'doc.title': 'ارزینو — نرخ لحظه‌ای ارز، طلا و رمزارز', 'app.name': 'ارزینو',
-  'hdr.loading': 'در حال دریافت نرخ‌ها…', 'hdr.sarraf': '🏪 صرافی', 'hdr.sarrafT': 'حسابداری صرافی', 'hdr.cargo': '📦 کارگوبان', 'hdr.cargoT': 'حسابداری کارگو', 'hdr.install': '⬇ نصب', 'hdr.refresh': 'بروزرسانی', 'hdr.settings': 'تنظیمات',
+  'hdr.loading': 'در حال دریافت نرخ‌ها…', 'hdr.sarraf': '🏪 صرافینو', 'hdr.sarrafT': 'حسابداری صرافی', 'hdr.cargo': '📦 کارگوبان', 'hdr.cargoT': 'حسابداری کارگو', 'hdr.install': '⬇ نصب', 'hdr.refresh': 'بروزرسانی', 'hdr.settings': 'تنظیمات',
   'mk.compare': 'مقایسه همه با:', 'cv.swap': 'جابجایی', 'cv.copy': '📋 کپی نتیجه', 'cv.manual': '✍️ نرخ دستی', 'cv.chart': '📈 نمودار', 'cv.all': '💱 معادل این مبلغ در همه ارزها',
   'calc.toConv': '💱 ارسال به مبدل', 'calc.copy': '📋 کپی', 'calc.hist': '🧾 تاریخچه محاسبات',
   'tab.market': 'بازار', 'tab.chart': 'نمودار', 'tab.convert': 'مبدل', 'tab.calc': 'ماشین‌حساب',
@@ -40,7 +40,7 @@ fa: {
 },
 tr: {
   'doc.title': 'Arzino — Canlı döviz, altın ve kripto kurları', 'app.name': 'Arzino',
-  'hdr.loading': 'Kurlar alınıyor…', 'hdr.sarraf': '🏪 Büro', 'hdr.sarrafT': 'Döviz bürosu muhasebesi', 'hdr.cargo': '📦 Cargoban', 'hdr.cargoT': 'Kargo muhasebesi', 'hdr.install': '⬇ Yükle', 'hdr.refresh': 'Yenile', 'hdr.settings': 'Ayarlar',
+  'hdr.loading': 'Kurlar alınıyor…', 'hdr.sarraf': '🏪 Sarrafino', 'hdr.sarrafT': 'Döviz bürosu muhasebesi', 'hdr.cargo': '📦 Cargoban', 'hdr.cargoT': 'Kargo muhasebesi', 'hdr.install': '⬇ Yükle', 'hdr.refresh': 'Yenile', 'hdr.settings': 'Ayarlar',
   'mk.compare': 'Hepsini şununla karşılaştır:', 'cv.swap': 'Yer değiştir', 'cv.copy': '📋 Sonucu kopyala', 'cv.manual': '✍️ Manuel kur', 'cv.chart': '📈 Grafik', 'cv.all': '💱 Bu tutarın tüm para birimlerindeki karşılığı',
   'calc.toConv': '💱 Çeviriciye gönder', 'calc.copy': '📋 Kopyala', 'calc.hist': '🧾 Hesap geçmişi',
   'tab.market': 'Piyasa', 'tab.chart': 'Grafik', 'tab.convert': 'Çevirici', 'tab.calc': 'Hesap makinesi',
@@ -77,7 +77,7 @@ tr: {
 },
 en: {
   'doc.title': 'Arzino — Live currency, gold & crypto rates', 'app.name': 'Arzino',
-  'hdr.loading': 'Fetching rates…', 'hdr.sarraf': '🏪 Exchange', 'hdr.sarrafT': 'Exchange-office accounting', 'hdr.cargo': '📦 Cargoban', 'hdr.cargoT': 'Cargo accounting', 'hdr.install': '⬇ Install', 'hdr.refresh': 'Refresh', 'hdr.settings': 'Settings',
+  'hdr.loading': 'Fetching rates…', 'hdr.sarraf': '🏪 Sarrafino', 'hdr.sarrafT': 'Exchange-office accounting', 'hdr.cargo': '📦 Cargoban', 'hdr.cargoT': 'Cargo accounting', 'hdr.install': '⬇ Install', 'hdr.refresh': 'Refresh', 'hdr.settings': 'Settings',
   'mk.compare': 'Compare all with:', 'cv.swap': 'Swap', 'cv.copy': '📋 Copy result', 'cv.manual': '✍️ Manual rate', 'cv.chart': '📈 Chart', 'cv.all': '💱 This amount in every currency',
   'calc.toConv': '💱 Send to converter', 'calc.copy': '📋 Copy', 'calc.hist': '🧾 Calculation history',
   'tab.market': 'Market', 'tab.chart': 'Chart', 'tab.convert': 'Converter', 'tab.calc': 'Calculator',
@@ -117,7 +117,7 @@ en: {
 /* العربية */
 I18N.add({ar: {
   'doc.title': 'أرزينو — أسعار العملات والذهب والعملات الرقمية لحظة بلحظة', 'app.name': 'أرزينو',
-  'hdr.loading': 'جارٍ جلب الأسعار…', 'hdr.sarraf': '🏪 الصرافة', 'hdr.sarrafT': 'محاسبة مكتب الصرافة', 'hdr.cargo': '📦 كارغوبان', 'hdr.cargoT': 'محاسبة الشحن', 'hdr.install': '⬇ تثبيت', 'hdr.refresh': 'تحديث', 'hdr.settings': 'الإعدادات',
+  'hdr.loading': 'جارٍ جلب الأسعار…', 'hdr.sarraf': '🏪 صرافينو', 'hdr.sarrafT': 'محاسبة مكتب الصرافة', 'hdr.cargo': '📦 كارغوبان', 'hdr.cargoT': 'محاسبة الشحن', 'hdr.install': '⬇ تثبيت', 'hdr.refresh': 'تحديث', 'hdr.settings': 'الإعدادات',
   'mk.compare': 'قارن الكل مع:', 'cv.swap': 'تبديل', 'cv.copy': '📋 نسخ النتيجة', 'cv.manual': '✍️ سعر يدوي', 'cv.chart': '📈 الرسم البياني', 'cv.all': '💱 ما يعادل هذا المبلغ بكل العملات',
   'calc.toConv': '💱 إرسال إلى المحوّل', 'calc.copy': '📋 نسخ', 'calc.hist': '🧾 سجل الحسابات',
   'tab.market': 'السوق', 'tab.chart': 'الرسم البياني', 'tab.convert': 'المحوّل', 'tab.calc': 'الحاسبة',
