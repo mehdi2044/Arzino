@@ -29,6 +29,7 @@ h1{margin:0;font-size:24px;font-weight:900;background:linear-gradient(90deg,#0b1
 .top-actions{display:flex;gap:6px}
 .ibtn{height:42px;min-width:42px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);font-size:18px;box-shadow:var(--shadow)}
 .ibtn.install{display:none;font-size:14px;font-weight:800;padding:0 12px;background:linear-gradient(145deg,#0a7f60,#19c79b);color:#fff;border:0}
+.ibtn.cargo{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800;padding:0 12px;text-decoration:none;color:#06294d;background:linear-gradient(145deg,#4aa3ff,#9fd3ff);border:0;box-shadow:0 -3px 0 rgba(0,0,0,.15) inset,0 10px 20px -10px rgba(60,150,255,.7)}
 .ibtn.sarraf{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:800;padding:0 12px;text-decoration:none;color:#3b2700;background:linear-gradient(145deg,#b7811a,#f2c14e);border:0;box-shadow:0 -3px 0 rgba(0,0,0,.15) inset,0 10px 20px -10px rgba(217,165,33,.7)}
 .view{display:none;animation:fade .25s}
 .view.active{display:block}
@@ -336,3 +337,9 @@ html.w320 .hero-grid b{font-size:13px}html.w320 .hero-grid div{padding:6px 5px}
 html.w320 .hero .h-price{font-size:28px}
 /* the chart draws on a canvas: it cancels the page zoom (fit.js) so a finger or mouse lands exactly where the crosshair shows */
 #chart{zoom:var(--iz,1)}
+
+/* Cargoban shortcut: icon-only on narrow phones */
+html.w480 .ibtn.cargo{font-size:0;padding:0;width:38px;justify-content:center}
+html.w480 .ibtn.cargo::before{content:"📦";font-size:18px}
+html.w380 .ibtn.cargo{width:36px}
+.wl-mode .ibtn.cargo{display:none!important}
